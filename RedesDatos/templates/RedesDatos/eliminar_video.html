@@ -1,0 +1,17 @@
+{% extends 'RedesDatos/base.html' %}
+
+{% block title %}Confirmar eliminación{% endblock %}
+
+{% block content %}
+  <div class="max-w-3xl mx-auto px-6 py-12">
+    <div class="bg-[#161b22] p-6 rounded-xl">
+      <h3 class="text-xl font-semibold mb-2">Confirmar eliminación</h3>
+      <p class="text-gray-300 mb-4">¿Estás seguro de que deseas eliminar el video <strong>{{ video.title }}</strong>? Esta acción no se puede deshacer.</p>
+      <form method="post" class="flex gap-3">
+        {% csrf_token %}
+        <a href="{% url 'video_detail' video.pk %}" class="px-4 py-2 bg-gray-700 rounded text-white">Cancelar</a>
+        <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 rounded text-white">Eliminar definitivamente</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,60 @@
+
+:root{
+  
+  --primary: #e83e8c;
+  --primary-dark: #b31b64; 
+  --accent: #ffb3d9; 
+  --muted: #6c6c76;
+  --card-bg: #961e98;
+}
+
+body{
+  padding-top: 4.5rem;
+  background: linear-gradient(180deg,#fff5f9 0%, #fff0f6 100%);
+  color: #212529;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.brand-mark{
+  display:inline-block;
+  width:36px;height:36px;border-radius:8px;
+  background:var(--primary-dark);color:#fff;font-weight:700;line-height:36px;text-align:center;
+}
+
+.card{
+  border: none;
+  box-shadow: 0 8px 24px rgba(184,49,112,0.06);
+  background: var(--card-bg);
+}
+
+.card .card-body h5, .card .card-body h3{color:var(--primary-dark)}
+
+.btn-primary{
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover{background:var(--primary-dark);border-color:var(--primary-dark)}
+
+.video-card video{ width:100%; height:auto; border-radius:6px; }
+
+.comment-avatar{
+  width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff;margin-right:12px;
+  background:var(--primary);
+}
+.comment-card{display:flex;align-items:flex-start;gap:12px}
+
+.comment-meta{font-size:0.85rem;color:var(--muted)}
+
+
+.upload-card{border-left:6px solid var(--accent)}
+
+
+.navbar{
+  background: linear-gradient(90deg, var(--primary-dark), #8e1850);
+}
+
+
+@media (max-width:767px){
+  .brand-mark{width:30px;height:30px;line-height:30px}
+}
+

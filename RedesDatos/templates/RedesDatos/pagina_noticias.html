@@ -1,0 +1,80 @@
+{% extends 'RedesDatos/base.html' %}
+
+{% block title %}Últimos videos{% endblock %}
+
+{% block content %}
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#161b22] p-6 border-r border-gray-700 hidden md:block">
+        <h2 class="text-gray-400 uppercase text-xs mb-3">Categorias</h2>
+        <ul class="space-y-2">
+                {% for key,label in categories %}
+                    <li>
+                        <a href="?category={{ key }}" class="block px-3 py-2 rounded-lg {% if selected_category == key %}bg-pink-600 text-white{% else %}text-gray-300 hover:bg-gray-700{% endif %}">{{ label }}</a>
+                    </li>
+                {% endfor %}
+        </ul>
+
+        <div class="mt-10">
+            <a href="#" class="block text-gray-400 hover:text-white text-sm mb-2">Sobre nosotros</a>
+            <a href="#" class="block text-gray-400 hover:text-white text-sm">Contactanos</a>
+        </div>
+    </aside>
+
+
+    <main class="flex-1 p-8">
+        <div class="flex items-start gap-8">
+          
+            <div class="w-full md:w-1/4">
+                {% comment %} Show upload panel only when a category is selected (not on Inicio) {% endcomment %}
+                {% if selected_category %}
+                <div class="bg-[#161b22] p-4 rounded-xl mb-6">
+                    <h3 class="text-lg font-semibold mb-2">Subir video</h3>
+                    <p class="text-gray-400 text-sm mb-3">Comparte noticias en formato vídeo. Acepta archivos mp4 .</p>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="mb-3">{{ form.title }}</div>
+                        <div class="mb-3">{{ form.description }}</div>
+                        <div class="mb-3">{{ form.category }}</div>
+                        <div class="mb-3">{{ form.video_file }}</div>
+                        <button class="w-full bg-pink-500 hover:bg-pink-600 px-4 py-2 rounded-lg text-white">Subir video</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+
+       
+            <div class="flex-1">
+                <h2 class="text-2xl font-bold mb-6">Últimos videos</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    {% for video in videos %}
+                        <div class="bg-[#161b22] p-4 rounded-xl shadow hover:shadow-lg transition">
+                            <div class="mb-3">
+                                
+                                <video class="rounded-lg mb-3 w-full h-40 object-cover" src="{{ video.video_file.url }}" muted preload="metadata"></video>
+                            </div>
+                            <h3 class="font-semibold text-lg"><a href="{% url 'video_detail' video.pk %}" class="hover:text-pink-300">{{ video.title }}</a></h3>
+                                     <p class="text-gray-400 text-sm mt-1">{{ video.get_category_display }} · {{ video.uploaded_at|timesince }} ago</p>
+                            <div class="mt-3 flex justify-between items-center">
+                                <a href="{% url 'video_detail' video.pk %}" class="text-sm text-pink-300">Ver</a>
+                                <form action="{% url 'video_delete' video.pk %}" method="post" onsubmit="return confirm('¿Eliminar este video? Esta acción no se puede deshacer.');">
+                                    {% csrf_token %}
+                                    <button class="text-sm text-red-400 hover:text-red-600">Eliminar</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="col-span-full">
+                            <div class="bg-[#161b22] p-4 rounded-xl">No hay videos aún.</div>
+                        </div>
+                    {% endfor %}
+                </div>
+                <!-- Pagination placeholder -->
+                <div class="flex justify-center mt-8 space-x-2">
+                    <button class="px-3 py-1 bg-gray-700 rounded">1</button>
+                    <button class="px-3 py-1 hover:bg-gray-600 rounded">2</button>
+                    <button class="px-3 py-1 hover:bg-gray-600 rounded">3</button>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

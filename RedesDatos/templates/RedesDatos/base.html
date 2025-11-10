@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NewsPlatform{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+  
+      html, body { height: 100%; }
+    </style>
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body class="bg-[#0d1117] text-white min-h-screen flex flex-col">
+ 
+    <header class="bg-[#161b22] flex items-center justify-between px-6 py-4 border-b border-gray-700">
+      <div class="flex items-center space-x-2">
+        <span class="text-pink-300 font-bold text-lg">📰 NewsPlatform</span>
+        <nav class="hidden md:flex space-x-6 ml-8 text-gray-300">
+          <a href="/" class="hover:text-pink-300">Inicio</a>
+          <a href="#" class="hover:text-pink-300">Videos</a>
+          <a href="#" class="hover:text-pink-300">Populares</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <form action="" method="get">
+          <input name="q" type="text" placeholder="Buscar..." class="bg-[#0d1117] border border-gray-700 text-sm px-3 py-1 rounded-lg focus:outline-none focus:border-pink-300" />
+        </form>
+      </div>
+    </header>
+
+
+    <div class="flex flex-1">
+      {% if messages %}
+        <div class="fixed top-20 right-6 z-50">
+          {% for message in messages %}
+            <div class="mb-2 px-4 py-2 rounded-lg bg-pink-600 text-white">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </div>
+
+
+    <footer class="bg-[#161b22] border-t border-gray-700 text-gray-400 text-sm py-4 px-6 flex justify-between">
+      <p>© 2025 NewsPlatform. Todos los derechos reservados.</p>
+      <div class="space-x-4">
+        <a href="#" class="hover:text-white">Términos de servicio</a>
+        <a href="#" class="hover:text-white">Política de privacidad</a>
+      </div>
+    </footer>
+  </body>
+</html>
